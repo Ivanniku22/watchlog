@@ -16,6 +16,8 @@ import '../../presentation/movie_details/bindings/movie_details_binding.dart';
 import '../../presentation/movie_details/views/movie_details_view.dart';
 import '../../presentation/movies/bindings/movies_binding.dart';
 import '../../presentation/movies/view/movies.dart';
+import '../../presentation/onboarding/bindings/onboarding_binding.dart';
+import '../../presentation/onboarding/view/onboarding_view.dart';
 import '../../presentation/profile/bindings/profile_binding.dart';
 import '../../presentation/profile/view/profile.dart';
 import '../../presentation/shows/bindings/shows_binding.dart';
@@ -26,6 +28,11 @@ class AppPages {
   static const initial = AppRoutes.login;
 
   static final routes = [
+    GetPage(
+      name: AppRoutes.onboarding,
+      page: () => const OnboardingView(),
+      binding: OnboardingBinding(),
+    ),
     GetPage(
       name: AppRoutes.login,
       page: () => const Login(),
