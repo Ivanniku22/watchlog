@@ -12,6 +12,7 @@ import 'firebase_options.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -23,16 +24,13 @@ Future<void> main() async {
 
   Get.put(AuthRepository());
 
-  final loggedIn = FirebaseAuth.instance.currentUser != null;
-  runApp(WatchLogApp(
-    initialRoute: loggedIn ? AppRoutes.shows : AppRoutes.login,
-  ));
+  runApp(const WatchLogApp());
 }
 
-class WatchLogApp extends StatelessWidget {
-  const WatchLogApp({super.key,required this.initialRoute,});
 
-  final String initialRoute;
+
+class WatchLogApp extends StatelessWidget {
+  const WatchLogApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -43,8 +41,9 @@ class WatchLogApp extends StatelessWidget {
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: ThemeMode.system,
-      initialRoute: initialRoute,
+      initialRoute: AppRoutes.startup,
       getPages: AppPages.routes,
     );
   }
 }
+

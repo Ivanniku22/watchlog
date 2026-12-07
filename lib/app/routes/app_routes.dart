@@ -10,4 +10,5 @@ class AppRoutes {
   static const movieDetails = '/movie-details';
   static const allMovies = '/all-movies';
   static const onboarding = '/onboarding';
+  static const startup = '/startup';
 }

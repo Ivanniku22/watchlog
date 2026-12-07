@@ -22,16 +22,23 @@ import '../../presentation/profile/bindings/profile_binding.dart';
 import '../../presentation/profile/view/profile.dart';
 import '../../presentation/shows/bindings/shows_binding.dart';
 import '../../presentation/shows/view/shows_view.dart';
+import '../../presentation/startup/bindings/startup_binding.dart';
+import '../../presentation/startup/view/startup_view.dart';
 import 'app_routes.dart';
 
 class AppPages {
-  static const initial = AppRoutes.login;
+  static const initial = AppRoutes.startup;
 
   static final routes = [
     GetPage(
       name: AppRoutes.onboarding,
       page: () => const OnboardingView(),
       binding: OnboardingBinding(),
+    ),
+    GetPage(
+      name: AppRoutes.startup,
+      page: () => const StartupView(),
+      binding: StartupBinding(),
     ),
     GetPage(
       name: AppRoutes.login,
