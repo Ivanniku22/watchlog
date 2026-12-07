@@ -29,10 +29,12 @@ class AppBinding extends Bindings {
         firestore: Get.find<FirebaseFirestore>(),
         auth: FirebaseAuth.instance,
       ),
+      fenix: true,
     );
 
     Get.lazyPut<TmdbRepository>(
           () => TmdbRepository(Get.find<TmdbService>()),
+      fenix: true,
     );
 
     Get.lazyPut<WatchHistoryRepository>(
@@ -40,6 +42,7 @@ class AppBinding extends Bindings {
         firestore: Get.find<FirebaseFirestore>(),
         auth: FirebaseAuth.instance,
       ),
+      fenix: true,
     );
 
     Get.put<ExploreController>(ExploreController());
