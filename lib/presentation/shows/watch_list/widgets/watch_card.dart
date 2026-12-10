@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 import '../../../../data/models/watchlist_models/next_episode.dart';
@@ -92,6 +93,7 @@ class WatchCard extends StatelessWidget {
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () {
+                      HapticFeedback.lightImpact();
                       controller.openShowDetails(episode.showId);
                     },
                     child: Container(
@@ -158,9 +160,11 @@ class WatchCard extends StatelessWidget {
             const SizedBox(width: 4),
 
             // Mark as watched
-            // Mark as watched
             IconButton(
-              onPressed: onMarkWatched,
+              onPressed: () {
+                HapticFeedback.lightImpact();
+                onMarkWatched;
+              },
               tooltip: 'Mark as watched',
               icon: Container(
                 width: 27,

@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 import '../../../../data/models/watchlist_models/next_episode.dart';
@@ -30,6 +31,7 @@ class UpcomingWatchCard extends StatelessWidget {
       children: [
         GestureDetector(
           onTap: () {
+            HapticFeedback.lightImpact();
             controller.openEpisodeDetails(episode);
           },
           child: Container(
@@ -89,6 +91,7 @@ class UpcomingWatchCard extends StatelessWidget {
                       GestureDetector(
                         behavior: HitTestBehavior.opaque,
                         onTap: () {
+                          HapticFeedback.lightImpact();
                           controller.openShowDetails(episode.showId);
                         },
                         child: Container(
@@ -201,8 +204,8 @@ class UpcomingWatchCard extends StatelessWidget {
 
   String _weekdayName(int weekday) {
     const weekdays = [
-      'Monday', 'Tuesday', 'Wednesday', 'Thursday',
-      'Friday', 'Saturday', 'Sunday',
+      'Mon', 'Tue', 'Wed', 'Thu',
+      'Fri', 'Sat', 'Sun',
     ];
 
     return weekdays[weekday - 1];

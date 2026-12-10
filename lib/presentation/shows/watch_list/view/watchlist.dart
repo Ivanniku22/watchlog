@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 import '../../../../data/models/watchlist_models/next_episode.dart';
@@ -119,6 +120,7 @@ class Watchlist extends GetView<WatchlistController> {
               child: WatchCard(
                 episode: episode,
                 onTap: () {
+                  HapticFeedback.lightImpact();
                   controller.openEpisodeDetails(episode);
                 },
                 onMarkWatched: () {
