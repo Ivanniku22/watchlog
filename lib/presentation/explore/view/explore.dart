@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:watchlog/presentation/explore/controller/explore_controller.dart';
 import '../../../app/routes/app_routes.dart';
@@ -39,6 +40,7 @@ class Explore extends GetView<ExploreController>{
                     return IconButton(
                       icon: const Icon(Icons.close),
                       onPressed: () {
+                        HapticFeedback.lightImpact();
                         controller.searchTextController.clear();
                         controller.searchShows('');
                       },
@@ -104,6 +106,7 @@ class Explore extends GetView<ExploreController>{
 
                     return GestureDetector(
                       onTap: () async {
+                        HapticFeedback.lightImpact();
                         if (result.isMovie) {
                           await Get.toNamed(
                             AppRoutes.movieDetails,
@@ -228,6 +231,7 @@ class Explore extends GetView<ExploreController>{
                           final posterPath = show.posterPath;
                           return GestureDetector(
                             onTap: () {
+                              HapticFeedback.lightImpact();
                               Get.toNamed(
                                 AppRoutes.showDetails,
                                 arguments: show,
@@ -264,6 +268,7 @@ class Explore extends GetView<ExploreController>{
                     //See more button
                     GestureDetector(
                       onTap: () {
+                        HapticFeedback.lightImpact();
                         final totalShows =
                             controller.popularTvShows.value?.results.length ?? 0;
 
@@ -341,6 +346,7 @@ class Explore extends GetView<ExploreController>{
                           final posterPath = show.posterPath;
                           return GestureDetector(
                             onTap: () {
+                              HapticFeedback.lightImpact();
                               Get.toNamed(
                                 AppRoutes.showDetails,
                                 arguments: show,
@@ -383,6 +389,7 @@ class Explore extends GetView<ExploreController>{
                     //See more button
                     GestureDetector(
                       onTap: () {
+                        HapticFeedback.lightImpact();
                         final totalShows =
                             controller.topRatedTvShows.value?.results.length ?? 0;
 
@@ -464,6 +471,7 @@ class Explore extends GetView<ExploreController>{
 
                           return GestureDetector(
                             onTap: () {
+                              HapticFeedback.lightImpact();
                               Get.toNamed(
                                 AppRoutes.showDetails,
                                 arguments: show,
@@ -505,6 +513,7 @@ class Explore extends GetView<ExploreController>{
                     //See more button
                     GestureDetector(
                       onTap: () {
+                        HapticFeedback.lightImpact();
                         final totalAnime =
                             controller.popularAnime.value?.results.length ?? 0;
 
@@ -585,6 +594,7 @@ class Explore extends GetView<ExploreController>{
 
                           return GestureDetector(
                             onTap: () {
+                              HapticFeedback.lightImpact();
                               Get.toNamed(
                                 AppRoutes.showDetails,
                                 arguments: show,
@@ -627,6 +637,7 @@ class Explore extends GetView<ExploreController>{
                     //See more button
                     GestureDetector(
                       onTap: () {
+                        HapticFeedback.lightImpact();
                         final totalAnime =
                             controller.topRatedAnime.value?.results.length ?? 0;
 
@@ -672,7 +683,7 @@ class Explore extends GetView<ExploreController>{
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 3.0),
                         child: Text(
-                          'New Animes',
+                          'New Anime',
                           style: Theme.of(context).textTheme.bodySmall,
                         ),
                       ),
@@ -706,6 +717,7 @@ class Explore extends GetView<ExploreController>{
 
                           return GestureDetector(
                             onTap: () {
+                              HapticFeedback.lightImpact();
                               Get.toNamed(
                                 AppRoutes.showDetails,
                                 arguments: show,
@@ -747,6 +759,7 @@ class Explore extends GetView<ExploreController>{
 
                     GestureDetector(
                       onTap: () {
+                        HapticFeedback.lightImpact();
                         final totalAnime =
                             controller.newAnime.value?.results.length ?? 0;
 

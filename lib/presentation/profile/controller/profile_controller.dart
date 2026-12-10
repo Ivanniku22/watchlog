@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:csv/csv.dart';
 import '../../../app/routes/app_routes.dart';
@@ -64,6 +65,7 @@ class ProfileController extends GetxController {
   }
 
   Future<void> importTvTimeData() async {
+    HapticFeedback.lightImpact();
     try {
       final pickedFile = await FilePicker.pickFile(
         type: FileType.custom,
@@ -642,6 +644,7 @@ class ProfileController extends GetxController {
   }
 
   Future<void> openShowDetails(Map<String, dynamic> showData) async {
+    HapticFeedback.lightImpact();
     try {
       final showId = showData['showId'] as int;
 
@@ -670,6 +673,7 @@ class ProfileController extends GetxController {
   Future<void> openMovieDetails(
       Map<String, dynamic> movieData,
       ) async {
+    HapticFeedback.lightImpact();
     try {
       final movieId = movieData['movieId'] as int;
 

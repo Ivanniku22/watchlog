@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../app/routes/app_routes.dart';
@@ -31,6 +32,7 @@ class OnboardingController extends GetxController {
   }
 
   void nextPage() {
+    HapticFeedback.lightImpact();
     if (currentPage.value < onboardingPages.length - 1) {
       pageController.nextPage(
         duration: const Duration(milliseconds: 300),
@@ -42,6 +44,7 @@ class OnboardingController extends GetxController {
   }
 
   void skipOnboarding() {
+    HapticFeedback.lightImpact();
     completeOnboarding();
   }
 

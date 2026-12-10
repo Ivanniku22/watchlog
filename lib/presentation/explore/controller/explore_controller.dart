@@ -2,6 +2,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 import '../../../data/models/tmdb_models/popular.dart';
@@ -178,6 +179,7 @@ class ExploreController extends GetxController {
   }
 
   Future<void> addShow(TvShow show) async {
+    HapticFeedback.lightImpact();
     if (addedShowIds.contains(show.id)) return;
 
     try {
@@ -261,6 +263,7 @@ class ExploreController extends GetxController {
 
 
   Future<void> addSearchResult(SearchResult result) async {
+    HapticFeedback.lightImpact();
     if (result.isMovie) {
       if (addedMovieIds.contains(result.id)) return;
 

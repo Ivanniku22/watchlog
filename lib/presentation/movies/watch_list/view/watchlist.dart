@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 import '../../../../data/models/tmdb_models/search_result.dart';
@@ -57,6 +58,7 @@ class Watchlist extends GetView<MoviesController> {
 
                   return GestureDetector(
                     onTap: () {
+                      HapticFeedback.lightImpact();
                       final searchResult = SearchResult(
                         id: (movie['movieId'] as num).toInt(),
                         mediaType: 'movie',

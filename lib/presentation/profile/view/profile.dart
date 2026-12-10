@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:watchlog/presentation/profile/controller/profile_controller.dart';
 
@@ -107,6 +108,7 @@ class Profile extends GetView<ProfileController>{
                                 size: 25,
                               ),
                               onSelected: (value) {
+                                HapticFeedback.lightImpact();
                                 if (value == 'signOut') {
                                   controller.signOut();
                                 }
@@ -258,6 +260,7 @@ class Profile extends GetView<ProfileController>{
                       ),
                       IconButton(
                         onPressed: () {
+                          HapticFeedback.lightImpact();
                           Get.toNamed(AppRoutes.allShows);
                         },
                         icon: Icon(
@@ -339,6 +342,7 @@ class Profile extends GetView<ProfileController>{
                       ),
                       IconButton(
                         onPressed: () {
+                          HapticFeedback.lightImpact();
                           Get.toNamed(AppRoutes.allMovies);
                         },
                         icon: Icon(

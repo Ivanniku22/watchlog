@@ -161,10 +161,7 @@ class WatchCard extends StatelessWidget {
 
             // Mark as watched
             IconButton(
-              onPressed: () {
-                HapticFeedback.lightImpact();
-                onMarkWatched;
-              },
+              onPressed: onMarkWatched,
               tooltip: 'Mark as watched',
               icon: Container(
                 width: 27,
