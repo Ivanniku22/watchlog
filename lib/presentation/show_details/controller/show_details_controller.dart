@@ -1,6 +1,7 @@
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 import '../../../data/models/tmdb_models/popular.dart';
@@ -101,6 +102,7 @@ class ShowDetailsController extends GetxController {
 
   // Add show to watchlist.
   Future<void> addToWatchlist() async {
+    HapticFeedback.lightImpact();
     if (isShowAdded.value || isUpdatingWatchlist.value) {
       return;
     }

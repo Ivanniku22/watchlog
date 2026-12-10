@@ -1,4 +1,6 @@
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../episodes/controller/episode_progress_controller.dart';
@@ -26,7 +28,10 @@ class EpisodeDetailsView extends GetView<EpisodeDetailsController> {
           children: [
             // Down button
             IconButton(
-              onPressed: Get.back,
+              onPressed: () {
+                HapticFeedback.lightImpact();
+                Get.back.call();
+                },
               icon: Container(
                 width: 40,
                 height: 40,
@@ -204,10 +209,13 @@ class EpisodeDetailsView extends GetView<EpisodeDetailsController> {
                               alignment: Alignment.centerLeft,
                               child: InkWell(
                                 borderRadius: BorderRadius.circular(8),
-                                onTap: () => Get.toNamed(
-                                  AppRoutes.showDetails,
-                                  arguments: controller.show,
-                                ),
+                                onTap: () {
+                                  HapticFeedback.lightImpact();
+                                  Get.toNamed(
+                                    AppRoutes.showDetails,
+                                    arguments: controller.show,
+                                  );
+                                },
                                 child: Container(
                                   constraints:
                                   const BoxConstraints(maxWidth: 220),
@@ -362,6 +370,7 @@ class EpisodeDetailsView extends GetView<EpisodeDetailsController> {
 
                                   return GestureDetector(
                                     onTap: () {
+                                      HapticFeedback.lightImpact();
                                       progressController.toggleWatched(
                                         showId: controller.show.id,
                                         showTitle: controller.show.name,

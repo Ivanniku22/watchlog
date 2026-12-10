@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
@@ -96,6 +97,7 @@ class AllMoviesController extends GetxController {
   }
 
   Future<void> openMovieDetails(Map<String, dynamic> movieData) async {
+    HapticFeedback.lightImpact();
     try {
       final movieId = movieData['movieId'] as int;
 

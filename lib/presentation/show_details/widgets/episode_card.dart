@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:watchlog/presentation/episodes/controller/episode_progress_controller.dart';
 
@@ -120,6 +121,7 @@ class _EpisodeCardState extends State<EpisodeCard> {
                 children: [
                   GestureDetector(
                     onTap: () {
+                      HapticFeedback.lightImpact();
                       progressController.toggleWatched(
                         showId: widget.showId,
                         showTitle: widget.showTitle,

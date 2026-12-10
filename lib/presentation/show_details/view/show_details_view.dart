@@ -1,6 +1,7 @@
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 import '../controller/show_details_controller.dart';
@@ -60,7 +61,10 @@ class ShowDetailsView extends GetView<ShowDetailsController> {
                             MainAxisAlignment.spaceBetween,
                             children: [
                               IconButton(
-                                onPressed: () => Get.back(),
+                                onPressed: () {
+                                  HapticFeedback.lightImpact();
+                                  Get.back.call();
+                                } ,
                                 icon: const Icon(
                                   Icons.keyboard_arrow_down,
                                   color: Colors.white,
@@ -79,6 +83,7 @@ class ShowDetailsView extends GetView<ShowDetailsController> {
                                   enabled:
                                   !controller.isUpdatingWatchlist.value,
                                   onSelected: (value) {
+                                    HapticFeedback.lightImpact();
                                         if (value == 'add') {
                                           controller.addToWatchlist();
                                         } else if (value == 'remove') {

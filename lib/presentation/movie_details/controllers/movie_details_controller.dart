@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import '../../../data/models/tmdb_models/search_result.dart';
@@ -117,6 +118,7 @@ class MovieDetailsController extends GetxController {
 
 
   Future<void> toggleWatchedStatus() async {
+    HapticFeedback.lightImpact();
     if (!isMovieAdded.value) {
       Get.snackbar(
         'Not in library',

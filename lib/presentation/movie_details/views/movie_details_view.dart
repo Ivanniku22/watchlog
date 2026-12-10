@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 import '../controllers/movie_details_controller.dart';
@@ -21,7 +22,10 @@ class MovieDetailsView extends GetView<MovieDetailsController> {
             toolbarHeight: kToolbarHeight,
             backgroundColor: Colors.transparent,
             leading: IconButton(
-              onPressed: () => Get.back(),
+              onPressed: () {
+                HapticFeedback.lightImpact();
+                Get.back.call();
+              },
               icon: const Icon(
                 Icons.keyboard_arrow_down,
                 color: Colors.white,
@@ -39,6 +43,7 @@ class MovieDetailsView extends GetView<MovieDetailsController> {
                     size: 25,
                   ),
                   onSelected: (value) {
+                    HapticFeedback.lightImpact();
                     if (value == 'watchlist') {
                       controller.addToWatchlist();
                     } else if (value == 'remove') {
@@ -50,11 +55,15 @@ class MovieDetailsView extends GetView<MovieDetailsController> {
                           ),
                           actions: [
                             TextButton(
-                              onPressed: () => Get.back(),
+                              onPressed: () {
+                                HapticFeedback.lightImpact();
+                                Get.back.call();
+                              },
                               child: const Text('Cancel'),
                             ),
                             TextButton(
                               onPressed: () {
+                                HapticFeedback.lightImpact();
                                 Get.back();
                                 controller.removeFromWatchlist();
                               },

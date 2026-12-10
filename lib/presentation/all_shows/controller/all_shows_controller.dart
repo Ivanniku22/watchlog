@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
@@ -98,6 +99,7 @@ class AllShowsController extends GetxController {
   }
 
   Future<void> openShowDetails(Map<String, dynamic> showData) async {
+    HapticFeedback.lightImpact();
     try {
       final showId = showData['showId'] as int;
 

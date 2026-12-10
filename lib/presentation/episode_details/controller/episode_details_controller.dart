@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:watchlog/data/models/tmdb_models/popular.dart';
 import '../../episodes/controller/episode_progress_controller.dart';
@@ -64,6 +65,7 @@ class EpisodeDetailsController extends GetxController {
   }
 
   void nextEpisode() {
+    HapticFeedback.lightImpact();
     if (currentIndex.value < episodes.length - 1) {
       currentIndex.value++;
       _loadCurrentEpisodeStatus();
@@ -71,6 +73,7 @@ class EpisodeDetailsController extends GetxController {
   }
 
   void previousEpisode() {
+    HapticFeedback.lightImpact();
     if (currentIndex.value > 0) {
       currentIndex.value--;
       _loadCurrentEpisodeStatus();

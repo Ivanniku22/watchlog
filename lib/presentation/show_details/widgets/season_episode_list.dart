@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 import 'package:watchlog/presentation/episodes/controller/episode_progress_controller.dart';
@@ -75,6 +76,7 @@ class _SeasonEpisodeListState extends State<SeasonEpisodeList> {
                 onPressed: isLoading || allWatched
                     ? null
                     : () {
+                  HapticFeedback.lightImpact();
                   progressController.markSeasonWatched(
                     showId: widget.show.id,
                     showTitle: widget.show.name,
@@ -125,6 +127,7 @@ class _SeasonEpisodeListState extends State<SeasonEpisodeList> {
                 showId: widget.show.id,
                 showTitle: widget.show.name,
                 onTap: () {
+                  HapticFeedback.lightImpact();
                   Get.toNamed(
                     AppRoutes.episodeDetails,
                     arguments: {
@@ -145,6 +148,7 @@ class _SeasonEpisodeListState extends State<SeasonEpisodeList> {
             padding: const EdgeInsets.only(bottom: 12),
             child: TextButton(
               onPressed: () {
+                HapticFeedback.lightImpact();
                 setState(() {
                   visibleCount += batchSize;
                 });
