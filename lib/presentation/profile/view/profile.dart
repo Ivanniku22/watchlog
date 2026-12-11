@@ -1,5 +1,5 @@
 import 'dart:math';
-
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -553,6 +553,36 @@ class Profile extends GetView<ProfileController>{
 
                 ],
               ),
+            ),
+          ),
+
+          //Footer
+          SliverToBoxAdapter(
+            child: FutureBuilder<PackageInfo>(
+              future: PackageInfo.fromPlatform(),
+              builder: (context, snapshot) {
+                if (!snapshot.hasData) {
+                  return const SizedBox.shrink();
+                }
+
+                return Padding(
+                  padding: const EdgeInsets.only(
+                    top: 12,
+                    bottom: 24,
+                  ),
+                  child: Text(
+                    'Watchlog • version ${snapshot.data!.version}',
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: Theme.of(context)
+                          .textTheme
+                          .bodySmall
+                          ?.color
+                          ?.withValues(alpha: 0.5),
+                    ),
+                  ),
+                );
+              },
             ),
           ),
         ],
