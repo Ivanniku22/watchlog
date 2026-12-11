@@ -63,8 +63,11 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Create temporary environment file
-        run: touch .env
+      - name: Create environment file
+        env:
+          TMDB_ACCESS_TOKEN: ${{ secrets.TMDB_ACCESS_TOKEN }}
+        run: |
+          echo "TMDB_ACCESS_TOKEN=$TMDB_ACCESS_TOKEN" > .env
 
       - name: Restore Android signing key
         env:
