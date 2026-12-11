@@ -27,5 +27,8 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Create temporary environment file
+        run: touch .env
+
       - name: Analyze project
         run: flutter analyze
